@@ -1,24 +1,38 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+interface Vehicle {
+  make: string;
+  model: string;
+  year: number;
+  start(): string;
+}
 
-function App() {
+//class implements
+class Car implements Vehicle {
+  make: string;
+  model: string;
+  year: number;
+
+  constructor(make: string, model: string, year: number) {
+    this.make = make;
+    this.model = model;
+    this.year = year;
+  }
+
+  start(): string {
+    return "Car engine started";
+  }
+}
+
+//create and use
+const myCar = new Car("Toyota", "Supra", 2022);
+
+function App () {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: '20px' }}>
+      <h1>My Car</h1>
+      <p><strong>Make:</strong> {myCar.make} </p>
+      <p><strong>Model:</strong> {myCar.model} </p>
+      <p><strong>Year:</strong> {myCar.year} </p>
+      <p><strong>Status:</strong> {myCar.start()} </p>
     </div>
   );
 }
